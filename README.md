@@ -5,13 +5,15 @@ Static public website with a Supabase-ready private admin dashboard. No build st
 ## 1. Structure
 
 ```
-index.html  rooms.html  dining.html  amenities.html  gallery.html  about.html  contact.html
+index.html  rooms.html  dining.html  amenities.html  gallery.html  about.html  contact.html  travel-guides.html
 css/style.css         main styles and colour variables (:root at the top)
 css/responsive.css    mobile and tablet overrides
 js/data.js            ALL editable content: phone, rooms, prices, amenities, reviews, gallery
 js/icons.js           SVG icons
 js/main.js            header, footer, forms, gallery, lightbox
 images/               logo, hotel, rooms, dining, gallery
+guides/               static Accra stay-planning articles
+robots.txt            crawl access; add sitemap URL after deployment
 ```
 
 The header, footer, room cards, amenities, reviews, gallery and forms are built by `main.js` from `data.js`, so edit them once and every page updates.
@@ -98,6 +100,16 @@ Open `/admin.html`. The public booking form is WhatsApp-first and does not claim
 ## 11. Deploy
 
 Upload the whole folder to any web host (cPanel public_html, Netlify, Vercel static, GitHub Pages, Cloudflare Pages). `index.html` must be at the site root. After going live, change each `og:image` to a full URL (for example `https://yourdomain.com/images/hotel/hero.jpg`) so link previews work.
+
+## 12. SEO launch checklist
+
+- `robots.txt` allows crawling. Add an absolute `Sitemap: https://YOUR-LIVE-HOSTNAME/sitemap.xml` line after deployment.
+- Create `sitemap.xml` with absolute URLs for the public HTML pages only, then submit it in Google Search Console. Do not submit the private `admin.html`.
+- Add a self-referencing canonical URL to each public page and make Open Graph image URLs absolute after confirming the live hostname. The project does not contain its deployed domain, so these URLs are deliberately not guessed.
+- Add the verified Search Console ownership token and GA4 measurement ID only after the owner creates those properties. The public page code emits `phone_click`, `whatsapp_click`, `booking_enquiry_start` and `contact_enquiry_start` events when a GA4 tag or Google Tag Manager is installed.
+- The room detail pages contain readable HTML fallbacks and `HotelRoom` structured data; the home page contains the Accra `Hotel` entity. Keep the separately located Teteman, Oti Region branch out of Accra address/schema fields.
+- See `SEO-GROWTH-PLAN.md` for the 30-day execution plan, ready-to-publish content, tracking sheet and profile instructions.
+- Two static articles are available under `guides/`; `travel-guides.html` links to both. Keep the Accra and Oti branch facts separate when updating either article.
 
 ## Notes
 

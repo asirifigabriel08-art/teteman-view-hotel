@@ -50,6 +50,11 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* Media (image with graceful placeholder) */
 .media{background:linear-gradient(135deg,#3b3632,#242424) center/cover no-repeat;position:relative;overflow:hidden;width:100%;height:100%;min-height:100%}
+.media__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media.is-ph .media__img{visibility:hidden}
+.article-body{max-width:760px;margin:0 auto}
+.article-body h2{margin-top:2rem}
+.article-body p{line-height:1.8}
 .media.is-ph::after{content:"Photo needed: " attr(data-src);position:absolute;inset:auto 1rem 1rem 1rem;font:500 .72rem/1.4 var(--sans);color:rgba(250,248,243,.55);letter-spacing:.04em}
 .media.is-ph::before{content:"";position:absolute;inset:.8rem;border:1px solid rgba(201,162,39,.35);border-radius:3px}
 .frame{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#2b2825}

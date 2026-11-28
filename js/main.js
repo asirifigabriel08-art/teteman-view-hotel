@@ -4,12 +4,16 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const wa = (m) => `https://wa.me/${T.whatsapp}?text=${encodeURIComponent(m)}`;
+  const track = (name, params = {}) => {
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...params });
+  };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
   const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(T.plusCode)}`;
   const DIRS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(T.plusCode)}`;
-  const NAV = [["Home", "index.html"], ["The Hotel", "about.html"], ["Rooms", "rooms.html"], ["Restaurant", "dining.html"], ["Gallery", "gallery.html"], ["Location", "contact.html"], ["Contact", "contact.html"]];
+  const NAV = [["Home", "index.html"], ["The Hotel", "about.html"], ["Rooms", "rooms.html"], ["Travel guides", "travel-guides.html"], ["Restaurant", "dining.html"], ["Gallery", "gallery.html"], ["Location", "contact.html"], ["Contact", "contact.html"]];
   const here = location.pathname.split("/").pop() || "index.html";
-  const inRoomsFolder = /\/rooms\/[^/]+\.html/i.test(location.pathname);
+  const inRoomsFolder = /\/(?:rooms|guides)\/[^/]+\.html/i.test(location.pathname);
   const base = inRoomsFolder ? "../" : "";
   document.documentElement.classList.add("js");
 
@@ -97,9 +101,8 @@
           const image = $(".room-showcase__image", el);
           image.classList.remove("is-ph"); image.dataset.src = room.img; image.dataset.alt = `${room.name} at ${T.name}`;
           image.style.backgroundImage = "";
-          const im = new Image();
-          im.onload = () => { image.style.backgroundImage = `url("${room.img}")`; };
-          im.src = room.img;
+          const im = $(".media__img", image);
+          if (im) { im.alt = image.dataset.alt; im.src = room.img; }
           $("#room-name", el).textContent = room.name;
           $("#room-blurb", el).textContent = room.blurb;
           $("#room-category", el).textContent = room.id === "economy" ? "The essential stay" : room.id === "standard" ? "A little more room" : "The elevated choice";
@@ -145,9 +148,13 @@
   function media() {
     const load = (el) => {
       const s = el.dataset.src, im = new Image();
-      el.setAttribute("role", "img"); el.setAttribute("aria-label", el.dataset.alt || "");
-      im.onload = () => { el.style.backgroundImage = `url("${s}")`; };
+      im.className = "media__img";
+      im.alt = el.dataset.alt || "";
+      im.loading = el.hasAttribute("data-eager") ? "eager" : "lazy";
+      im.decoding = "async";
       im.onerror = () => el.classList.add("is-ph");
+      im.onload = () => el.classList.remove("is-ph");
+      el.append(im);
       im.src = s;
     };
     const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }), { rootMargin: "300px" }) : null;
@@ -288,6 +295,12 @@
           if (d.msg && d.msg.trim()) lines.push(`Message: ${d.msg.trim()}`);
         }
         const url = wa(lines.join("\n"));
+        const eventParams = {};
+        if (booking) {
+          eventParams.room_type = d.room;
+          eventParams.nights = Math.round((new Date(d.out + "T00:00") - new Date(d.in + "T00:00")) / 86400000);
+        }
+        track(booking ? "booking_enquiry_start" : "contact_enquiry_start", eventParams);
         status.innerHTML = `Opening WhatsApp. If nothing happens, <a href="${url}" target="_blank" rel="noopener">tap here to send your enquiry</a>.`;
         window.open(url, "_blank", "noopener");
       });
@@ -328,6 +341,14 @@
       if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
     });
   }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("tel:")) track("phone_click", { link_url: href });
+    else if (/^https:\/\/wa\.me\//i.test(href)) track("whatsapp_click", { link_url: href });
+  }, true);
 
   chrome(); render(); roomDetail(); forms(); media(); reveal(); gallery(); heroSlider();
 })();
