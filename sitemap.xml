@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-LIVE-HOSTNAME/index.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/rooms.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/dining.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/amenities.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/gallery.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/about.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/contact.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/travel-guides.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/faq.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/rooms/economy.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/rooms/standard.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/rooms/executive.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/guides/choose-accra-room.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/guides/hotel-accommodation-checklist.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/privacy-policy.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/terms-and-conditions.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/cookie-policy.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/refund-policy.html</loc></url>
+  <url><loc>https://YOUR-LIVE-HOSTNAME/accessibility.html</loc></url>
+</urlset>

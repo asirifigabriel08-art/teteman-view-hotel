@@ -10,7 +10,7 @@
 
 This plan is designed to generate measurable work and clean baselines, not promise search rankings. Do not claim keyword search volume or guaranteed page-one placement. For each task, record the output completed and the baseline/actual metrics available. Search impressions, calls, inquiries and bookings may take longer than 30 days to move.
 
-Primary phrases to use naturally where relevant: **hotel in Accra Ghana**, **hotels in Accra**, **affordable hotel in Accra**, **hotel accommodation in Accra**, **hotel with restaurant in Accra**, **comfortable hotel rooms in Accra**, **Economy room in Accra**, **Standard room in Accra**, **Executive room in Accra**, and **hotel booking in Accra**. Do not stuff variants or add “near me” unnaturally; Google uses the searcher's location for that intent.
+Primary phrases to use naturally where relevant: **hotel in Accra Ghana**, **hotels in Accra**, **hotel accommodation in Accra**, **hotel with restaurant in Accra**, **comfortable hotel rooms in Accra**, **Economy room in Accra**, **Standard room in Accra**, **Executive room in Accra**, and **hotel booking in Accra**. Do not make unverified affordability claims or stuff variants or add “near me” unnaturally; Google uses the searcher's location for that intent.
 
 ### 30-day daily checklist
 
@@ -40,7 +40,7 @@ Each day has a distinct task. “Expected measurable outcome” is a deliverable
 | 20 | Ask 3 nearby businesses with a real guest-service relationship (for example, a supplier, event venue or tour operator the hotel actually works with) whether a useful referral/resource page or reciprocal service referral is appropriate. No paid link swaps. | Direct phone/email outreach | Genuine local mentions and referral pathways. | 3 relevant contacts approached; log response and next step. | 30 min |
 | 21 | Search Google for the exact business name, phone and plus code. Note duplicate or incorrect profiles; claim/correct only with owner authority. Do not mass-submit to directories. | Google Search/Maps; citations spreadsheet | Find existing NAP conflicts and profile duplicates. | 3 exact searches completed; each relevant result has a recorded correction/claim action. | 25 min |
 | 22 | Publish GBP Post 3 (restaurant) with an actual dining photo and a link to Dining. Add only facts the staff can confirm. Reply to all genuine new reviews personally and promptly. | Google Business Profile | Restaurant local intent plus active owner responses. | One post live; all pending reviews receive individual, non-identical replies. | 25 min |
-| 23 | Add the owner-provided GA4 ID after creating the property; enable enhanced measurement and confirm the installed tag using Tag Assistant/Realtime. The site emits click/enquiry events but never sends guest names, phone numbers or message contents to analytics. | GA4, Tag Assistant, website host | Attribute channel traffic and intent actions while minimizing data collection. | GA4 Realtime sees a test page view and one each of `phone_click`, `whatsapp_click`; no personal data in event parameters. | 35 min |
+| 23 | If the owner approves analytics, create GA4 and provide the measurement ID. First update the privacy and cookie policies, implement consent where applicable, and enable only approved privacy-conscious events. No guest name, phone, email, dates or message content may be sent. | GA4, consent solution if required, website host | Attribute channel traffic and intent actions with explicit privacy review. | Owner approval documented; policy and implementation agree; test traffic contains no personal fields. | 35 min |
 | 24 | Create a small enquiry log with date, source (if known), room, requested dates, response time, outcome and confirmed booking status. Assign one staff owner to update it daily. | Secure hotel-owned spreadsheet | Connect SEO/social activity to qualified inquiries and actual reservations. | One tracker created; all new inquiries entered for the day; no guest PII in public reports. | 30 min |
 | 25 | Compare Search Console query/page data to the Day 1 baseline. If fewer than 28 days of data, label the comparison provisional. Improve one page using actual queries with low CTR or relevant impressions; don't make conclusions from tiny samples. | Search Console; page editor | Prioritize real demand over guessed keyword-volume claims. | One page revision justified by recorded query/page data or “not enough data” note. | 35 min |
 | 26 | Recheck the top landing pages in PageSpeed Insights. Address largest image bytes and unused heavy assets first; avoid adding a large analytics/plugin stack. Save mobile and desktop scores/diagnostics without treating one score as a ranking promise. | PageSpeed Insights; hosting | Improve experience and Core Web Vitals opportunities. | Before/after report saved for homepage and Rooms; note LCP/INP/CLS status if available. | 35 min |
@@ -135,7 +135,7 @@ Use the specified actual image folders. Captions are written to reuse on Faceboo
 
 - **Economy:** A comfortable room for a restful stay in Accra, with a listed rate of GH₵250 per night. Check the room photos and confirmed facilities, then contact Teteman View Hotel with your dates so our team can confirm availability.
 - **Standard:** Make yourself at home in the Standard room at Teteman View Hotel. The listed rate is GH₵400 per night. View the real room photos and send a stay request; your reservation is confirmed only after the hotel checks availability and replies.
-- **Executive:** Explore the Executive room, Teteman View Hotel’s top room category, listed at GH₵500 per night. Review the photos and facilities, then contact our team to check your dates before making travel plans.
+- **Executive:** Explore the Executive room category, listed at GH₵500 per night. Review the photos and facilities, then contact the hotel to check your dates before making travel plans.
 
 ### Location page copy
 
@@ -174,7 +174,7 @@ Explore the [Economy room](rooms/economy.html), [Standard room](rooms/standard.h
 
 ### A Practical Checklist for Choosing Hotel Accommodation in Accra
 
-When comparing hotels in Accra, start with the details that affect your own trip rather than choosing by a room name alone. People searching for an affordable hotel in Accra—or comparing cheap hotels in Accra—should look beyond the headline price and check the facilities, location and booking terms too. A short checklist can make your search clearer and help you ask the right questions before you travel.
+When comparing hotels in Accra, start with the details that affect your own trip rather than choosing by a room name alone. Compare the listed nightly rate with the facilities, location and booking terms and ask the right questions before you travel.
 
 **1. Confirm the exact location.** Check the hotel's address and map pin, then make sure you are looking at the correct branch. Teteman View Hotel's Accra location is MWPG+9G3, Accra, Ghana. The hotel also has a separately identified branch in Teteman, Oti Region, so confirm the intended location when you enquire.
 
@@ -242,7 +242,7 @@ Implemented in the site files:
 - Kept a `Hotel` entity for the Accra property only; no fabricated reviews, ratings, coordinates, room occupancy or availability.
 - Added a Travel Guides hub and two static, internally linked articles using verified hotel facts and Article structured data.
 - Changed the site's lazy media renderer to output real `<img alt>` elements, while preserving the existing visual layout and loading behavior.
-- Added click/event hooks for `phone_click`, `whatsapp_click`, `booking_enquiry_start` and `contact_enquiry_start`. Booking event data excludes guest name, phone, email, dates and message content.
+- Removed public analytics/event hooks. The current public site intentionally performs no analytics tracking.
 - Added crawl-permitting `robots.txt`; added a deployment checklist in README.
 
 Requires owner/deployment information before it can be safely completed:
@@ -255,8 +255,8 @@ Requires owner/deployment information before it can be safely completed:
 
 ### Safe analytics interpretation
 
-- `phone_click` and `whatsapp_click` count link taps, not successful calls/messages.
-- `booking_enquiry_start` counts a valid form submission that opens WhatsApp, not a delivered message, accepted booking or confirmed reservation.
+- Do not report phone or WhatsApp taps until a privacy-approved measurement method is implemented.
+- Do not count a valid form submission as a delivered message or confirmed booking.
 - Actual confirmed bookings must be counted from the hotel's own reservation records.
 - Never send form names, phone numbers, emails, dates or WhatsApp message text to GA4.
 
@@ -273,12 +273,12 @@ Copy one block per week. Use the same Search Console and Business Profile date r
 | Indexed public URLs / submitted URLs | | | | Search Console Pages + sitemap |
 | Organic sessions/users | | | | GA4, if installed |
 | Business Profile views | | | | GBP performance |
-| Business Profile calls | | | | GBP performance; compare with site `phone_click` separately |
+| Business Profile calls | | | | GBP performance |
 | Directions requests | | | | GBP performance |
 | Website clicks from profile | | | | GBP performance |
-| Website `phone_click` | | | | GA4 event |
-| Website `whatsapp_click` | | | | GA4 event |
-| Valid booking enquiry starts | | | | GA4; not confirmed bookings |
+| Website phone taps | | | | Manual log only, if approved |
+| Website WhatsApp taps | | | | Manual log only, if approved |
+| Valid booking enquiry starts | | | | Manual enquiry log; not confirmed bookings |
 | WhatsApp enquiries received | | | | Manual enquiry log |
 | Phone enquiries received | | | | Manual enquiry log |
 | Confirmed bookings | | | | Hotel reservation records only |

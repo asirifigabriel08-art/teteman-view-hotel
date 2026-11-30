@@ -48,7 +48,7 @@
     metrics.innerHTML = "<div class=\"metric\">Loading…</div>";
     const { data, error } = await supabase.from("bookings").select("status,check_in,check_out");
     if (error) {
-      metrics.innerHTML = `<div class="metric">${error.message}</div>`;
+      metrics.innerHTML = `<div class="metric">${escapeHtml(error.message)}</div>`;
       dataView.innerHTML = "";
       return;
     }
@@ -65,13 +65,13 @@
 
   async function renderBookings() {
     const { data, error } = await supabase.from("bookings").select("*").order("created_at", { ascending:false });
-    dataView.innerHTML = error ? `<p>${error.message}</p>` : `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead><tbody>${(data||[]).map(b => `<tr><td>${escapeHtml(b.full_name)}</td><td>${escapeHtml(b.phone)}</td><td>${escapeHtml(b.room_category)}</td><td>${b.check_in} to ${b.check_out}</td><td>GH₵${b.estimated_total}</td><td>${escapeHtml(b.status)}</td></tr>`).join("")}</tbody></table></div>`;
+    dataView.innerHTML = error ? `<p>${escapeHtml(error.message)}</p>` : `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead><tbody>${(data||[]).map(b => `<tr><td>${escapeHtml(b.full_name)}</td><td>${escapeHtml(b.phone)}</td><td>${escapeHtml(b.room_category)}</td><td>${escapeHtml(b.check_in)} to ${escapeHtml(b.check_out)}</td><td>GH₵${escapeHtml(b.estimated_total)}</td><td>${escapeHtml(b.status)}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
   async function renderRooms() {
     metrics.innerHTML = "";
     const { data, error } = await supabase.from("rooms").select("*").order("name");
-    dataView.innerHTML = error ? `<p>${error.message}</p>` : `<form class="room-form" id="room-form">${(data||[]).map(r => `<label>${escapeHtml(r.name)}<input name="${r.id}" type="number" min="0" step="1" value="${r.price_per_night}"></label>`).join("")}<button type="submit">Save prices</button></form>`;
+    dataView.innerHTML = error ? `<p>${escapeHtml(error.message)}</p>` : `<form class="room-form" id="room-form">${(data||[]).map(r => `<label>${escapeHtml(r.name)}<input name="${r.id}" type="number" min="0" step="1" value="${escapeHtml(r.price_per_night)}"></label>`).join("")}<button type="submit">Save prices</button></form>`;
   }
 
   document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", async () => {

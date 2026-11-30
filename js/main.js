@@ -4,10 +4,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const wa = (m) => `https://wa.me/${T.whatsapp}?text=${encodeURIComponent(m)}`;
-  const track = (name, params = {}) => {
-    if (typeof window.gtag === "function") window.gtag("event", name, params);
-    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...params });
-  };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
   const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(T.plusCode)}`;
   const DIRS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(T.plusCode)}`;
@@ -60,7 +56,7 @@
     };
     burger.addEventListener("click", () => toggle(!header.classList.contains("open")));
     $$("a", $("#menu")).forEach((a) => a.addEventListener("click", () => toggle(false)));
-    addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && header.classList.contains("open")) { toggle(false); burger.focus(); } });
 
     const foot = $("#site-footer");
     foot.innerHTML = `<div class="wrap"><div class="foot__grid">
@@ -71,7 +67,13 @@
         <li><a href="tel:+233245467920">${T.phone}</a></li>
         <li><a data-wa="Hello ${T.name}, I'd like to make an enquiry.">Chat on WhatsApp</a></li>
         <li>Accra, Ghana</li><li><a href="${DIRS}" target="_blank" rel="noopener">Get directions</a></li></ul></div>
-      <div><h2>Location</h2><ul><li>${T.plusCode}</li></ul></div></div>
+      <div><h2>Location</h2><ul><li>${T.plusCode}</li></ul></div>
+      <div><h2>Policies</h2><ul>
+        <li><a href="${base}privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="${base}terms-and-conditions.html">Terms &amp; Conditions</a></li>
+        <li><a href="${base}cookie-policy.html">Cookie Policy</a></li>
+        <li><a href="${base}refund-policy.html">Refund / Cancellation</a></li>
+        <li><a href="${base}accessibility.html">Accessibility</a></li></ul></div></div>
       <div class="foot__bar"><span>© 2026 ${T.name}. All rights reserved.</span><span>Website by COMGAB DIGITAL</span></div></div>`;
     bindLogo($(".brand", foot), () => true);
 
@@ -216,6 +218,7 @@
 
   /* Enquiry forms: build a WhatsApp message, never "confirm" a booking */
   function forms() {
+    let lastSubmissionAt = 0;
     const fmt = (d) => d ? new Date(d + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "-";
     const roomOpts = T.rooms.map((r) => `<option value="${r.id}">${r.name} - GH₵${r.price} per night</option>`).join("");
     const f = (id, label, ctl, full) => `<div class="field${full ? " field--full" : ""}"><label for="${id}">${label}</label>${ctl}</div>`;
@@ -223,18 +226,20 @@
     $$("[data-form]").forEach((box) => {
       const booking = box.dataset.form === "booking";
       box.innerHTML = `<form class="form" novalidate>
+        <div class="honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         ${booking ? f("room", "Room type", `<select id="room" name="room" required><option value="">Choose a room</option>${roomOpts}</select>`, true)
           + f("in", "Check-in", `<input id="in" name="in" type="date" min="${today}" required>`)
           + f("out", "Check-out", `<input id="out" name="out" type="date" min="${today}" required>`)
           + f("guests", "Number of guests", `<select id="guests" name="guests">${[1,2,3,4,5,6,7,8].map((n) => `<option value="${n}">${n}</option>`).join("")}</select>`)
           : f("room", "Enquiry", `<select id="room" name="room" required><option value="">Choose a room or service</option>${roomOpts}<option value="dining">Restaurant</option><option value="reception">Reception</option><option value="other">Something else</option></select>`)}
-        ${f("name", "Full name", `<input id="name" name="name" autocomplete="name" required>`)}
-        ${f("phone", "Phone number", `<input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>`)}
+        ${f("name", "Full name", `<input id="name" name="name" autocomplete="name" maxlength="100" required>`)}
+        ${f("phone", "Phone number", `<input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>`)}
         ${booking ? f("email", "Email address (optional)", `<input id="email" name="email" type="email" autocomplete="email">`) : ""}
-        ${box.dataset.form === "contact" ? f("subject", "Subject", `<input id="subject" name="subject" autocomplete="off">`, true) : ""}
-        ${f("msg", booking ? "Special requests" : "Message (optional)", `<textarea id="msg" name="msg" rows="3"></textarea>`, true)}
+        ${box.dataset.form === "contact" ? f("subject", "Subject", `<input id="subject" name="subject" autocomplete="off" maxlength="150">`, true) : ""}
+        ${f("msg", booking ? "Special requests" : "Message (optional)", `<textarea id="msg" name="msg" rows="3" maxlength="1000"></textarea>`, true)}
         ${booking ? `<div class="field field--full booking-summary"><strong>Estimated total</strong><span id="booking-total">Choose a room and valid dates</span></div>` : ""}
         <p class="form__note">This is a reservation request, not a confirmed reservation or payment. The hotel will confirm availability.</p>
+        <div class="field field--full consent"><label><input type="checkbox" name="consent" required> <span>I agree that Teteman View Hotel may use the information I submit to respond to this ${booking ? "stay request" : "enquiry"}.</span></label> <small>Review the <a href="${base}privacy-policy.html">Privacy Policy</a>. No optional marketing consent is collected.</small></div>
         <button class="btn btn--primary" type="submit">${ico("whatsapp")} ${booking ? "Send booking enquiry" : "Send enquiry"}</button>
         <p class="form__status" role="status" aria-live="polite"></p></form>`;
       const form = $("form", box), status = $(".form__status", box);
@@ -267,9 +272,18 @@
         e.preventDefault();
         const d = Object.fromEntries(new FormData(form));
         status.classList.remove("err");
+        if (Date.now() - lastSubmissionAt < 30000) {
+          status.textContent = "Please wait 30 seconds before sending another enquiry.";
+          status.classList.add("err");
+          return;
+        }
+        if (d.website) { status.textContent = "Your enquiry could not be submitted."; status.classList.add("err"); return; }
         const bad = [["room", booking ? "a room type" : "a room or service"], ["name", "your name"], ["phone", "your phone number"]].find(([k]) => !String(d[k] || "").trim())
           || (booking && !d.in ? ["in", "a check-in date"] : null) || (booking && !d.out ? ["out", "a check-out date"] : null);
         if (bad) { status.textContent = `Please add ${bad[1]}.`; status.classList.add("err"); $("#" + bad[0], box).focus(); return; }
+        if (!d.consent) { status.textContent = "Please agree to the processing notice before sending."; status.classList.add("err"); $("input[name='consent']", form).focus(); return; }
+        const phoneDigits = d.phone.replace(/\D/g, "");
+        if (phoneDigits.length < 7 || phoneDigits.length > 15) { status.textContent = "Please enter a valid phone number with 7 to 15 digits."; status.classList.add("err"); $("#phone", box).focus(); return; }
         if (booking && d.in < today) { status.textContent = "Check-in cannot be a past date."; status.classList.add("err"); inEl.focus(); return; }
         if (booking && d.out <= d.in) { status.textContent = "Check-out must be after check-in."; status.classList.add("err"); outEl.focus(); return; }
         if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
@@ -295,12 +309,7 @@
           if (d.msg && d.msg.trim()) lines.push(`Message: ${d.msg.trim()}`);
         }
         const url = wa(lines.join("\n"));
-        const eventParams = {};
-        if (booking) {
-          eventParams.room_type = d.room;
-          eventParams.nights = Math.round((new Date(d.out + "T00:00") - new Date(d.in + "T00:00")) / 86400000);
-        }
-        track(booking ? "booking_enquiry_start" : "contact_enquiry_start", eventParams);
+        lastSubmissionAt = Date.now();
         status.innerHTML = `Opening WhatsApp. If nothing happens, <a href="${url}" target="_blank" rel="noopener">tap here to send your enquiry</a>.`;
         window.open(url, "_blank", "noopener");
       });
@@ -339,16 +348,29 @@
     addEventListener("keydown", (e) => {
       if (!lb.classList.contains("open")) return;
       if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
+      if (e.key === "Tab") {
+        const controls = $$("button", lb);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
   }
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href]");
-    if (!link) return;
-    const href = link.getAttribute("href") || "";
-    if (href.startsWith("tel:")) track("phone_click", { link_url: href });
-    else if (/^https:\/\/wa\.me\//i.test(href)) track("whatsapp_click", { link_url: href });
-  }, true);
+  function maps() {
+    $$("[data-map-load]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const holder = button.closest(".map");
+        if (!holder) return;
+        const iframe = document.createElement("iframe");
+        iframe.title = "Map showing Teteman View Hotel in Accra";
+        iframe.loading = "eager";
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        iframe.src = "https://maps.google.com/maps?q=MWPG%2B9G3%2C%20Accra%2C%20Ghana&z=16&output=embed";
+        holder.replaceChildren(iframe);
+      });
+    });
+  }
 
-  chrome(); render(); roomDetail(); forms(); media(); reveal(); gallery(); heroSlider();
+  chrome(); render(); roomDetail(); forms(); media(); reveal(); gallery(); maps(); heroSlider();
 })();

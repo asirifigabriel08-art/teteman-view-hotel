@@ -106,7 +106,7 @@ Upload the whole folder to any web host (cPanel public_html, Netlify, Vercel sta
 - `robots.txt` allows crawling. Add an absolute `Sitemap: https://YOUR-LIVE-HOSTNAME/sitemap.xml` line after deployment.
 - Create `sitemap.xml` with absolute URLs for the public HTML pages only, then submit it in Google Search Console. Do not submit the private `admin.html`.
 - Add a self-referencing canonical URL to each public page and make Open Graph image URLs absolute after confirming the live hostname. The project does not contain its deployed domain, so these URLs are deliberately not guessed.
-- Add the verified Search Console ownership token and GA4 measurement ID only after the owner creates those properties. The public page code emits `phone_click`, `whatsapp_click`, `booking_enquiry_start` and `contact_enquiry_start` events when a GA4 tag or Google Tag Manager is installed.
+- Add the verified Search Console ownership token and analytics measurement ID only after the owner creates and approves those properties. The public page does not install analytics or emit tracking events.
 - The room detail pages contain readable HTML fallbacks and `HotelRoom` structured data; the home page contains the Accra `Hotel` entity. Keep the separately located Teteman, Oti Region branch out of Accra address/schema fields.
 - See `SEO-GROWTH-PLAN.md` for the 30-day execution plan, ready-to-publish content, tracking sheet and profile instructions.
 - Two static articles are available under `guides/`; `travel-guides.html` links to both. Keep the Accra and Oti branch facts separate when updating either article.

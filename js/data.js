@@ -30,7 +30,7 @@ window.TETEMAN = {
       id: "executive", name: "Executive Room", price: 500,
       img: "images/rooms/executive-1.jpg",
       gallery: ["images/rooms/executive-1.jpg","images/rooms/executive-2.jpg","images/rooms/executive-3.jpg","images/rooms/executive-4.jpg","images/rooms/executive-5.jpg","images/rooms/executive-6.jpg"],
-      blurb: "Our top room category, for guests who want the most from their stay.",
+      blurb: "An elevated room category for guests who want extra comfort during their stay.",
       details: ["Flat-screen television", "Work desk", "Telephone", "Free Wi-Fi", "Hot and cold water", "Private bathroom", "Air conditioning", "Refrigerator", "Wardrobe", "Room service"]
     }
   ],
