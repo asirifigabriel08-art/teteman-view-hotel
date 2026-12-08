@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-LIVE-HOSTNAME/sitemap.xml
-
-# Add a Sitemap directive after the public website hostname is confirmed.
+Sitemap: https://tetemanviewhotel.com/sitemap.xml

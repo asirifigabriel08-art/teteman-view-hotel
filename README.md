@@ -13,7 +13,7 @@ js/icons.js           SVG icons
 js/main.js            header, footer, forms, gallery, lightbox
 images/               logo, hotel, rooms, dining, gallery
 guides/               static Accra stay-planning articles
-robots.txt            crawl access; add sitemap URL after deployment
+robots.txt            crawl access and sitemap URL
 ```
 
 The header, footer, room cards, amenities, reviews, gallery and forms are built by `main.js` from `data.js`, so edit them once and every page updates.
@@ -99,13 +99,13 @@ Open `/admin.html`. The public booking form is WhatsApp-first and does not claim
 
 ## 11. Deploy
 
-Upload the whole folder to any web host (cPanel public_html, Netlify, Vercel static, GitHub Pages, Cloudflare Pages). `index.html` must be at the site root. After going live, change each `og:image` to a full URL (for example `https://yourdomain.com/images/hotel/hero.jpg`) so link previews work.
+Upload the whole folder to the configured host (cPanel public_html, Netlify, Vercel static, GitHub Pages, Cloudflare Pages). `index.html` must be at the site root. Canonical URLs, sitemap URLs and Open Graph image URLs are configured for the primary domain `https://tetemanviewhotel.com`.
 
 ## 12. SEO launch checklist
 
-- `robots.txt` allows crawling. Add an absolute `Sitemap: https://YOUR-LIVE-HOSTNAME/sitemap.xml` line after deployment.
-- Create `sitemap.xml` with absolute URLs for the public HTML pages only, then submit it in Google Search Console. Do not submit the private `admin.html`.
-- Add a self-referencing canonical URL to each public page and make Open Graph image URLs absolute after confirming the live hostname. The project does not contain its deployed domain, so these URLs are deliberately not guessed.
+- `robots.txt` allows crawling and points to `https://tetemanviewhotel.com/sitemap.xml`.
+- `sitemap.xml` lists all 19 public HTML pages using absolute URLs; the private `admin.html` is excluded.
+- Each public HTML page has a self-referencing canonical URL and absolute Open Graph URLs for the primary domain `https://tetemanviewhotel.com`.
 - Add the verified Search Console ownership token and analytics measurement ID only after the owner creates and approves those properties. The public page does not install analytics or emit tracking events.
 - The room detail pages contain readable HTML fallbacks and `HotelRoom` structured data; the home page contains the Accra `Hotel` entity. Keep the separately located Teteman, Oti Region branch out of Accra address/schema fields.
 - See `SEO-GROWTH-PLAN.md` for the 30-day execution plan, ready-to-publish content, tracking sheet and profile instructions.

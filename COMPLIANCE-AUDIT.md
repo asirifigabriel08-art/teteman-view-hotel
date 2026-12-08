@@ -60,6 +60,6 @@ This record describes implementation findings, not a legal certification.
 - Medium: Google Maps will process third-party data after consent-free visitor interaction.
 - Medium: Supabase credentials may become public configuration when configured; only public anon keys and authenticated RLS-protected access must be used.
 - Medium: a formal accessibility test and color-contrast test have not been completed.
-- Medium: the actual deployment hostname and canonical URLs are unresolved.
+- Medium: Search Console ownership verification and sitemap submission remain owner actions.
 - Medium: live room rates and availability are not confirmed by a live property system.
 - Low: photography rights need owner confirmation.
